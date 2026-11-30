@@ -13,6 +13,13 @@
     {if $serverData['status'] == ''}
         <div id="server-installed">
             <p class="margin-top-bottom">
+                {if $allowPanelPasswordChange}
+                    <button type="button" class="btn btn-primary" style="margin-right: 8px;"
+                            data-toggle="modal" data-target="#changePanelPassword">
+                        <i class="fas fa-key"></i>
+                        {$LANG.CHANGE_PANEL_PASSWORD}
+                    </button>
+                {/if}
                 <a href="{$serviceUrl}" target="_blank" class="btn btn-default">{$LANG.GOTO_PANEL}</a>
             </p>
             <div class="row mt-2 justify-content-center" id="game-server-status">
@@ -71,13 +78,6 @@
                 <i class="fas fa-file-upload"></i>
                 {$LANG.FTP_DETAILS}
             </button>
-            {if $allowPanelPasswordChange}
-                <button type="button" class="btn btn-primary mt-2" data-toggle="modal"
-                        data-target="#changePanelPassword">
-                    <i class="fas fa-key"></i>
-                    {$LANG.CHANGE_PANEL_PASSWORD}
-                </button>
-            {/if}
             <!-- The modal -->
             <div class="modal fade" id="ftpDetails" tabindex="-1" role="dialog" aria-labelledby="modalLabel"
                  aria-hidden="true">
@@ -142,6 +142,28 @@
                                 <div class="modal-body text-left">
                                     <div class="alert alert-info" role="alert">
                                         {$LANG.PANEL_PASSWORD_INFORMATION}
+                                    </div>
+                                    <div class="form-group mt-2">
+                                        <label for="panelUsername" class="form-label">
+                                            {$LANG.PANEL_PASSWORD_USERNAME}
+                                        </label>
+                                        <input type="text" class="form-control copy-text"
+                                               data-id="panelUsername"
+                                               data-new-text="{$LANG.PANEL_PASSWORD_COPIED}"
+                                               data-clipboard-text="{$panelUsername|escape:'html'}"
+                                               id="panelUsername"
+                                               value="{$panelUsername|escape:'html'}" readonly>
+                                    </div>
+                                    <div class="form-group mt-2">
+                                        <label for="panelEmail" class="form-label">
+                                            {$LANG.PANEL_PASSWORD_EMAIL}
+                                        </label>
+                                        <input type="text" class="form-control copy-text"
+                                               data-id="panelEmail"
+                                               data-new-text="{$LANG.PANEL_PASSWORD_COPIED}"
+                                               data-clipboard-text="{$panelEmail|escape:'html'}"
+                                               id="panelEmail"
+                                               value="{$panelEmail|escape:'html'}" readonly>
                                     </div>
                                     <div class="alert alert-success panel-password-success" style="display: none;"></div>
                                     <div class="alert alert-danger panel-password-error" style="display: none;"></div>
