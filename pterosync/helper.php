@@ -1184,6 +1184,12 @@ function pteroSyncChangePanelPassword($params, $serverData, $serverState)
         pteroSyncReturnJson($response, 400);
     }
 
+    // The panel password changed, so the credentials WHMCS stored for this service are stale.
+    Capsule::table('tblhosting')->where('id', $params['serviceid'])->update([
+        'username' => '',
+        'password' => '',
+    ]);
+
     pteroSyncreturnJsonMessage('PANEL_PASSWORD_CHANGED', 200);
 }
 
