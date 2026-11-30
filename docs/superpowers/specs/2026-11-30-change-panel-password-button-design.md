@@ -10,9 +10,11 @@ panel password discoverable at the exact point where they get stuck.
 - A button `CHANGE PANEL PASSWORD` immediately to the left of the
   `GO TO CONTROL PANEL` button (`pterosync/templates/overview.tpl:16`).
 - Clicking opens a modal (same pattern as the FTP Details modal) showing:
-  the panel username and email, a note that the panel does not use the WHMCS
+  the panel username and email, a note that the panel does not use the billing
   password and that the change applies to all their servers on this panel,
-  a new-password field and a confirm field, Save and Close.
+  a new-password field and a confirm field, Save and Close. Customer-facing
+  text says "billing password" (never "WHMCS password") in the note and
+  everywhere else in the new strings.
 - Saving calls a new client-area AJAX action `changePanelPassword`
   (`modop=custom&a=changePanelPassword`) that PATCHes the Pterodactyl user with
   the new password, using the same logic as `pterosync_ChangePassword`
