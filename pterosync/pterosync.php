@@ -1120,6 +1120,8 @@ function pterosync_ClientArea(array $params)
             'killUrl' => $actionUrl . '&modop=custom&a=killServer',
             'changePanelPasswordUrl' => $actionUrl . '&modop=custom&a=changePanelPassword',
             'allowPanelPasswordChange' => PteroSyncInstance::get()->enable_client_area_password_changer === true,
+            'panelUsername' => $userAttributes['username'] ?? '',
+            'panelEmail' => $userAttributes['email'] ?? '',
             'ftpDetails' => [
                 'username' => $userAttributes['username'] . '.' . $serverData['identifier'],
                 'host' => 'sftp://' . $nodeAttributes['fqdn'] . ':' . $nodeAttributes['daemon_sftp']
